@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FootLab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <svg width="42" height="42" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="45" stroke="#00ff88" stroke-width="6" fill="none"/>
+      <text x="50%" y="58%" text-anchor="middle" fill="#00ff88" font-size="36">⚽</text>
+    </svg>
+    <div class="brand">
+      <h1>Foot<span>Lab</span></h1>
+      <p>Store premium di maglie da calcio</p>
+    </div>
+  </div>
+
+  <div class="searchWrap">
+    <input id="searchInput" placeholder="Cerca maglietta… (es. Milan, Barça, Real)" />
+    <span class="kbd">⌘K</span>
+  </div>
+</header>
+
+<section class="controls">
+  <div class="controlCard">
+    <label>Ordina</label>
+    <select id="priceFilter">
+      <option value="">Prezzo (default)</option>
+      <option value="low">Meno costose</option>
+      <option value="high">Più costose</option>
+    </select>
+  </div>
+
+  <div class="controlCard">
+    <label>Taglia</label>
+    <select id="sizeFilter">
+      <option value="">Tutte</option>
+      <option value="S">S</option>
+      <option value="M">M</option>
+      <option value="L">L</option>
+      <option value="XL">XL</option>
+    </select>
+  </div>
+
+  <div class="controlCard grow">
+    <label>Azioni</label>
+    <div class="btnRow">
+      <button class="btn primary" id="btnAdd">+ Nuova maglia</button>
+      <button class="btn ghost" id="btnReset" title="Ripristina prodotti demo">Reset demo</button>
+    </div>
+  </div>
+</section>
+
+<main class="shop" id="shop"></main>
+
+<!-- MODAL: ADD/EDIT -->
+<div class="modal hidden" id="productModal" aria-hidden="true">
+  <div class="modalDialog">
+    <div class="modalHeader">
+      <h2 id="productModalTitle">Nuova maglia</h2>
+      <button class="iconBtn" id="btnCloseProductModal" aria-label="Chiudi">✕</button>
+    </div>
+
+    <div class="modalBody">
+      <div class="grid2">
+        <div>
+          <label>Nome</label>
+          <input id="nameInput" placeholder="Es. Maglia Milan 24/25 Home" />
+        </div>
+        <div>
+          <label>Prezzo (€)</label>
+          <input id="priceInput" type="number" step="0.01" placeholder="79.99" />
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>Taglia</label>
+          <input id="sizeInput" placeholder="S, M, L, XL" />
+        </div>
+        <div>
+          <label>URL immagine</label>
+          <input id="imgInput" placeholder="https://..." />
+        </div>
+      </div>
+
+      <div>
+        <label>Descrizione</label>
+        <textarea id="descInput" rows="4" placeholder="Descrivi la maglia..."></textarea>
+      </div>
+
+      <p class="hint">
+        Tip: usa immagini 1:1 o 4:5 per card più pulite.
+      </p>
+    </div>
+
+    <div class="modalFooter">
+      <button class="btn ghost" id="btnCancelProduct">Annulla</button>
+      <button class="btn primary" id="btnSaveProduct">Salva</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: DESCRIPTION -->
+<div class="modal hidden" id="descModal" aria-hidden="true">
+  <div class="modalDialog wide">
+    <div class="modalHeader">
+      <h2 id="descTitle">Descrizione</h2>
+      <button class="iconBtn" id="btnCloseDescModal" aria-label="Chiudi">✕</button>
+    </div>
+
+    <div class="modalBody descLayout">
+      <img id="descImg" alt="Anteprima maglia"/>
+      <div class="descText">
+        <div class="pillRow">
+          <span class="pill" id="descSize"></span>
+          <span class="pill accent" id="descPrice"></span>
+        </div>
+        <p id="descBody"></p>
+      </div>
+    </div>
+
+    <div class="modalFooter">
+      <button class="btn ghost" id="btnCloseDesc">Chiudi</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
